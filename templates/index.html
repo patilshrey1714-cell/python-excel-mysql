@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload User Excel to MySQL</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      max-width: 440px;
+      width: 100%;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+    p {
+      color: #4b5563;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input[type="file"] {
+      display: block;
+      width: 100%;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 10px 16px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .alert.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .alert.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Upload Excel to MySQL</h2>
+    <p>Select an <strong>.xlsx</strong> file with columns: <code>user_name</code>, <code>age</code>, <code>phone_number</code>, <code>address</code>.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="excel_file" accept=".xlsx" required />
+      <button type="submit">Upload &amp; Store in MySQL</button>
+    </form>
+  </div>
+</body>
+</html>
